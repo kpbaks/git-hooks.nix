@@ -531,6 +531,10 @@ hooks](modules/pre-commit.nix).
 
 - [regal](https://www.openpolicyagent.org/projects/regal)
 
+### Ruby
+
+- [bundler-audit](https://github.com/rubysec/bundler-audit)
+
 ### Rust
 
 - [cargo-check](https://doc.rust-lang.org/cargo/commands/cargo-check.html)

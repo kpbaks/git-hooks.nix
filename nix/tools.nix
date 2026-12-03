@@ -8,6 +8,7 @@
 , alejandra
 , ansible-lint
 , biome
+, bundler-audit ? placeholder "bundler-audit"
 , cabal2nix
 , callPackage
 , cargo
@@ -140,6 +141,7 @@ in
     ansible-lint
     beautysh
     biome
+    bundler-audit
     cabal2nix
     cargo
     cargo-sort

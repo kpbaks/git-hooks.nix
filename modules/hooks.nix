@@ -2874,6 +2874,16 @@ in
           entry = "${hooks.black.package}/bin/black ${hooks.black.settings.flags}";
           types = [ "file" "python" ];
         };
+      bundler-audit =
+        {
+          name = "bundler-audit";
+          description = "Checks Ruby dependencies (Gemfile.lock) for known vulnerabilities.";
+          package = tools.bundler-audit;
+          entry = "${hooks.bundler-audit.package}/bin/bundler-audit check --update";
+          files = "Gemfile\\.lock$";
+          pass_filenames = false;
+          formatter = false;
+        };
       cabal-fmt =
         {
           name = "cabal-fmt";
