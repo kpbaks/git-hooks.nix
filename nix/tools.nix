@@ -13,6 +13,7 @@
 , cargo-sort
 , chart-testing
 , checkmake
+, check-sieve
 , circleci-cli
 , llvmPackages_latest
 , clippy
@@ -139,6 +140,7 @@ in
     cargo-sort
     chart-testing
     checkmake
+    check-sieve
     circleci-cli
     clippy
     cljfmt

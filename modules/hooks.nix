@@ -247,6 +247,26 @@ in
           };
         };
       };
+      check-sieve = mkOption {
+        description = "check-sieve hook";
+        type = types.submodule {
+          imports = [ hookModule ];
+          options.settings = {
+            max-list-length =
+              mkOption {
+                type = types.nullOr types.ints.u32;
+                description = "Flag lists over a certain length";
+                default = null;
+              };
+            server =
+              mkOption {
+                type = types.nullOr types.str;
+                description = "Only allow capabilities advertised by the specified";
+                default = null;
+              };
+          };
+        };
+      };
       clippy = mkOption {
         description = "clippy hook";
         type = types.submodule
@@ -2839,6 +2859,22 @@ in
           entry = "${hooks.check-shebang-scripts-are-executable.package}/bin/check-shebang-scripts-are-executable";
           types = [ "text" ];
           stages = [ "pre-commit" "pre-push" "manual" ];
+        };
+      check-sieve =
+        {
+          name = "check-sieve";
+          description = "Check syntax of RFC 5228 Mail sieve files.";
+          package = tools.check-sieve;
+          entry =
+          let
+            inherit (hooks.check-sieve) package settings;
+            options = lib.cli.toCommandLineShellGNU {} {
+              inherit (settings) server max-list-length;
+            };
+          in
+           "${package}/bin/check-sieve ${options}";
+          files = "\\.sieve$";
+          pass_filenames = true;
         };
       check-symlinks =
         {
