@@ -500,6 +500,7 @@ hooks](modules/pre-commit.nix).
 ### Python
 
 - [autoflake](https://github.com/PyCQA/autoflake)
+- [bandit](https://github.com/PyCQA/bandit)
 - [black](https://github.com/psf/black)
 - [check-builtin-literals](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/check_builtin_literals.py)
 - [check-docstring-first](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/check_docstring_first.py)

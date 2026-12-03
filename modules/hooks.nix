@@ -2829,6 +2829,15 @@ in
             "${binPath} ${hooks.autoflake.settings.flags}";
           types = [ "python" ];
         };
+      bandit =
+        {
+          name = "bandit";
+          description = "Security linter for Python code (finds common security issues).";
+          package = tools.bandit;
+          entry = "${hooks.bandit.package}/bin/bandit";
+          types = [ "python" ];
+          formatter = false;
+        };
       biome =
         {
           name = "biome";

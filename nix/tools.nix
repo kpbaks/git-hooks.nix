@@ -7,6 +7,7 @@
 , air-formatter
 , alejandra
 , ansible-lint
+, bandit ? placeholder "bandit"
 , biome
 , cabal2nix
 , callPackage
@@ -138,6 +139,7 @@ in
     action-validator
     alejandra
     ansible-lint
+    bandit
     beautysh
     biome
     cabal2nix
