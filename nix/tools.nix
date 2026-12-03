@@ -50,6 +50,7 @@
 , hpack
 , html-tidy
 , keep-sorted
+, kubeconform ? placeholder "kubeconform"
 , luaPackages
 , lua-language-server
 , lychee
@@ -180,6 +181,7 @@ in
     hpack
     html-tidy
     keep-sorted
+    kubeconform
     lychee
     markdownlint-cli
     mdformat

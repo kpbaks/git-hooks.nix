@@ -778,6 +778,24 @@ in
           };
         };
       };
+      kubeconform = mkOption {
+        description = "kubeconform hook";
+        type = types.submodule {
+          imports = [ hookModule ];
+          options.settings = {
+            strict = mkOption {
+              type = types.bool;
+              description = "Fail on unknown/invalid fields (-strict).";
+              default = false;
+            };
+            summary = mkOption {
+              type = types.bool;
+              description = "Print a summary of the results (-summary).";
+              default = true;
+            };
+          };
+        };
+      };
       latexindent = mkOption {
         description = "latexindent hook";
         type = types.submodule {
@@ -3863,6 +3881,22 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
           types = [ "text" ];
           package = tools.keep-sorted;
           entry = "${hooks.keep-sorted.package}/bin/keep-sorted";
+        };
+      kubeconform =
+        {
+          name = "kubeconform";
+          description = "Validates Kubernetes manifests against their OpenAPI schemas.";
+          package = tools.kubeconform;
+          entry =
+            let
+              cmdArgs = mkCmdArgs (with hooks.kubeconform.settings; [
+                [ strict "-strict" ]
+                [ summary "-summary" ]
+              ]);
+            in
+            "${hooks.kubeconform.package}/bin/kubeconform ${cmdArgs}";
+          files = "\\.(ya?ml)$";
+          formatter = false;
         };
       latexindent =
         {

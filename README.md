@@ -433,6 +433,10 @@ hooks](modules/pre-commit.nix).
 
 - [JuiaFormatter.jl](https://github.com/domluna/JuliaFormatter.jl)
 
+### Kubernetes
+
+- [kubeconform](https://github.com/yannh/kubeconform)
+
 ### LaTeX
 
 - [chktex](https://www.nongnu.org/chktex/)
