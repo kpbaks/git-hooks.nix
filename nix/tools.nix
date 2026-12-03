@@ -86,6 +86,7 @@
 , ripsecrets ? placeholder "ripsecrets"
 , regal
 , reuse
+, rubocop ? placeholder "rubocop"
 , ruff ? placeholder "ruff"
 , rumdl ? placeholder "rumdl"
 , rustfmt
@@ -208,6 +209,7 @@ in
     reuse
     revive
     ripsecrets
+    rubocop
     ruff
     rumdl
     rustfmt

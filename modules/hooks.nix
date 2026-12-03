@@ -1928,6 +1928,19 @@ in
           };
         };
       };
+      rubocop = mkOption {
+       description = "rubocop hook";
+       type = types.submodule {
+         imports = [ hookModule ];
+         options.settings = {
+           autocorrect = mkOption {
+             type = types.bool;
+             description = "Run rubocop with --autocorrect to auto-fix offenses.";
+             default = false;
+           };
+         };
+       };
+      };
       rumdl = mkOption {
         description = "rumdl hook";
         type = types.submodule {
@@ -4658,6 +4671,21 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
                 ];
             in
             "${binPath} check ${cmdArgs}";
+        };
+      rubocop =
+        let
+          cmdArgs = mkCmdArgs (with hooks.rubocop.settings; [
+            [ autocorrect "--autocorrect" ]
+          ]);
+        in
+        {
+          name = "rubocop";
+          description = "Ruby linter and formatter (rubocop).";
+          package = tools.rubocop;
+          entry = "${hooks.rubocop.package}/bin/rubocop ${cmdArgs}";
+          files = "(\\.rb$|\\.rake$|\\.gemspec$|(^|/)Gemfile$|(^|/)Rakefile$)";
+          types = [ "file" ];
+          formatter = false;
         };
       ruff =
         {

@@ -531,6 +531,10 @@ hooks](modules/pre-commit.nix).
 
 - [regal](https://www.openpolicyagent.org/projects/regal)
 
+### Ruby
+
+- [rubocop](https://github.com/rubocop/rubocop)
+
 ### Rust
 
 - [cargo-check](https://doc.rust-lang.org/cargo/commands/cargo-check.html)
