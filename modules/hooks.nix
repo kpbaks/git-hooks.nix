@@ -2945,6 +2945,15 @@ in
         entry = "${hooks.checkmake.package}/bin/checkmake";
         formatter = false;
       };
+      checkov = {
+        name = "checkov";
+        description = "Static analysis for IaC (Terraform, CloudFormation, Kubernetes, Helm, ...) to find misconfigurations.";
+        package = tools.checkov;
+        entry = "${hooks.checkov.package}/bin/checkov";
+        files = "\\.(tf|tfvars|ya?ml|json)$";
+        pass_filenames = false;
+        formatter = false;
+      };
       check-added-large-files =
         {
           name = "check-added-large-files";

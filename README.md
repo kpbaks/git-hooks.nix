@@ -544,6 +544,10 @@ hooks](modules/pre-commit.nix).
 - [ripsecrets](https://github.com/sirwart/ripsecrets)
 - [trufflehog](https://github.com/trufflesecurity/trufflehog): Secret scanner
 
+### Security
+
+- [checkov](https://github.com/bridgecrewio/checkov)
+
 ### Shell
 
 - [bats](https://github.com/bats-core/bats-core)

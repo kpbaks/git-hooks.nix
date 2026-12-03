@@ -14,6 +14,7 @@
 , cargo-sort
 , chart-testing
 , checkmake
+, checkov ? placeholder "checkov"
 , circleci-cli
 , llvmPackages_latest
 , clippy
@@ -145,6 +146,7 @@ in
     cargo-sort
     chart-testing
     checkmake
+    checkov
     circleci-cli
     clippy
     cljfmt
