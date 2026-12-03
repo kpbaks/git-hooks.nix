@@ -8,6 +8,7 @@
 , alejandra
 , ansible-lint
 , biome
+, brakeman ? placeholder "brakeman"
 , cabal2nix
 , callPackage
 , cargo
@@ -140,6 +141,7 @@ in
     ansible-lint
     beautysh
     biome
+    brakeman
     cabal2nix
     cargo
     cargo-sort

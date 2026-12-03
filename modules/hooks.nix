@@ -2874,6 +2874,16 @@ in
           entry = "${hooks.black.package}/bin/black ${hooks.black.settings.flags}";
           types = [ "file" "python" ];
         };
+      brakeman =
+        {
+          name = "brakeman";
+          description = "Security scanner for Ruby on Rails applications.";
+          package = tools.brakeman;
+          entry = "${hooks.brakeman.package}/bin/brakeman";
+          files = "\\.(rb|erb|haml|slim)$";
+          pass_filenames = false;
+          formatter = false;
+        };
       cabal-fmt =
         {
           name = "cabal-fmt";

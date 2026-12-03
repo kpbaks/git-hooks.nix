@@ -531,6 +531,10 @@ hooks](modules/pre-commit.nix).
 
 - [regal](https://www.openpolicyagent.org/projects/regal)
 
+### Ruby
+
+- [brakeman](https://github.com/presidentbeef/brakeman)
+
 ### Rust
 
 - [cargo-check](https://doc.rust-lang.org/cargo/commands/cargo-check.html)
