@@ -90,6 +90,7 @@
 , rumdl ? placeholder "rumdl"
 , rustfmt
 , selene
+, semgrep ? placeholder "semgrep"
 , shellcheck
 , bats
 , shfmt
@@ -212,6 +213,7 @@ in
     rumdl
     rustfmt
     selene
+    semgrep
     shellcheck
     shfmt
     sqlfluff

@@ -2053,6 +2053,15 @@ in
           ];
         });
       };
+      semgrep = mkOption {
+        description = "semgrep hook";
+        type = types.submodule {
+          imports = [ hookModule ];
+          options.settings = {
+            config = mkOption { type = types.str; description = "Ruleset/config to use (passed via --config). 'auto' uses the Semgrep registry auto config."; default = "auto"; example = "p/ci"; };
+          };
+        };
+      };
       shfmt = mkOption {
         description = "shfmt hook";
         type = types.submodule {
@@ -4734,6 +4743,18 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
         package = tools.selene;
         entry = "${hooks.selene.package}/bin/selene";
         args = [ "--no-summary" ];
+        formatter = false;
+      };
+      semgrep = {
+        name = "semgrep";
+        description = "Fast static analysis / SAST with semgrep (semgrep scan).";
+        package = tools.semgrep;
+        entry =
+          let
+            inherit (hooks.semgrep.settings) config;
+            cmdArgs = mkCmdArgs [ [ (config != "") "--config ${config}" ] ];
+          in
+          "${hooks.semgrep.package}/bin/semgrep scan ${cmdArgs}";
         formatter = false;
       };
       shellcheck =
