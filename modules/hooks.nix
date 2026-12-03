@@ -2917,6 +2917,16 @@ in
           pass_filenames = false;
           formatter = false;
         };
+      cargo-deny =
+        {
+          name = "cargo-deny";
+          description = "Checks Rust dependencies for licenses, bans, duplicates and advisories (cargo deny check).";
+          package = tools.cargo-deny;
+          entry = "${hooks.cargo-deny.package}/bin/cargo-deny check";
+          files = "Cargo\\.(toml|lock)$";
+          pass_filenames = false;
+          formatter = false;
+        };
       cargo-sort =
         {
           name = "cargo-sort";

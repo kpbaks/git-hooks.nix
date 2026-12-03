@@ -11,6 +11,7 @@
 , cabal2nix
 , callPackage
 , cargo
+, cargo-deny ? placeholder "cargo-deny"
 , cargo-sort
 , chart-testing
 , checkmake
@@ -142,6 +143,7 @@ in
     biome
     cabal2nix
     cargo
+    cargo-deny
     cargo-sort
     chart-testing
     checkmake
