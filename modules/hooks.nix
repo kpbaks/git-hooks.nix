@@ -54,7 +54,7 @@ in
     ++ [ (mkRenamedOptionModule [ "settings" "rome" ] [ "hooks" "biome" "settings" ]) ]
     # Rename the remaining `settings.<name>` to `hooks.<name>.settings`
     ++ map (name: mkRenamedOptionModule [ "settings" name ] [ "hooks" name "settings" ])
-      [ "ansible-lint" "autoflake" "biome" "clippy" "cmake-format" "credo" "deadnix" "denofmt" "denolint" "dune-fmt" "eslint" "flake8" "headache" "hlint" "hpack" "isort" "latexindent" "lychee" "mkdocs-linkcheck" "mypy" "nixfmt" "ormolu" "php-cs-fixer" "phpcbf" "phpcs" "phpstan" "prettier" "psalm" "pylint" "pyright" "pyupgrade" "revive" "statix" ];
+      [ "ansible-lint" "autoflake" "biome" "cargo-audit" "clippy" "cmake-format" "credo" "deadnix" "denofmt" "denolint" "dune-fmt" "eslint" "flake8" "headache" "hlint" "hpack" "isort" "latexindent" "lychee" "mkdocs-linkcheck" "mypy" "nixfmt" "ormolu" "php-cs-fixer" "phpcbf" "phpcs" "phpstan" "prettier" "psalm" "pylint" "pyright" "pyupgrade" "revive" "statix" ];
 
   options.hookModule = lib.mkOption {
     type = types.deferredModule;
@@ -251,6 +251,49 @@ in
                 description = "The name of the output file generated after running `cabal2nix`.";
                 default = "default.nix";
               };
+          };
+        };
+      };
+      cargo-audit = mkOption {
+        description = "cargo-audit hook";
+        type = types.submodule {
+          imports = [ hookModule ];
+          options.settings = {
+            deny = mkOption {
+              type = types.listOf (types.enum [ "warnings" "unmaintained" "unsound" "yanked" ]);
+              description = "Exit with an error on these report kinds (`-D/--deny`, can be specified multiple times).";
+              default = [ ];
+              example = [ "warnings" "yanked" ];
+            };
+            file = mkOption {
+              type = types.nullOr types.str;
+              description = "Cargo lockfile to inspect (`-f/--file`, default: `Cargo.lock`).";
+              default = null;
+              example = "Cargo.lock";
+            };
+            ignore = mkOption {
+              type = types.listOf types.str;
+              description = "Advisory IDs to ignore (`--ignore`, can be specified multiple times).";
+              default = [ ];
+              example = [ "RUSTSEC-2021-0127" ];
+            };
+            noYanked = mkOption {
+              type = types.bool;
+              description = "Do not check for yanked crates (`--no-yanked`).";
+              default = false;
+            };
+            targetArch = mkOption {
+              type = types.listOf types.str;
+              description = "Filter vulnerabilities by CPU architecture (`--target-arch`, can be specified multiple times). Values follow the `platforms` crate and evolve with Rust, e.g. `x86_64`, `aarch64`.";
+              default = [ ];
+              example = [ "x86_64" "aarch64" ];
+            };
+            targetOs = mkOption {
+              type = types.listOf types.str;
+              description = "Filter vulnerabilities by OS (`--target-os`, can be specified multiple times). Values follow the `platforms` crate and evolve with Rust, e.g. `linux`, `macos`.";
+              default = [ ];
+              example = [ "linux" "macos" ];
+            };
           };
         };
       };
@@ -2906,6 +2949,26 @@ in
           entry = "${hooks.cabal2nix.package}/bin/cabal2nix-dir --outputFileName=${hooks.cabal2nix.settings.outputFilename}";
           files = "\\.cabal$";
           after = [ "hpack" ];
+        };
+      cargo-audit =
+        let
+          cmdArgs = mkCmdArgs (with hooks.cargo-audit.settings; [
+            [ (deny != [ ]) (lib.concatMapStringsSep " " (d: "--deny ${d}") deny) ]
+            [ (file != null) "-f ${file}" ]
+            [ (ignore != [ ]) (lib.concatMapStringsSep " " (i: "--ignore ${lib.escapeShellArg i}") ignore) ]
+            [ noYanked "--no-yanked" ]
+            [ (targetArch != [ ]) (lib.concatMapStringsSep " " (a: "--target-arch ${a}") targetArch) ]
+            [ (targetOs != [ ]) (lib.concatMapStringsSep " " (o: "--target-os ${o}") targetOs) ]
+          ]);
+        in
+        {
+          name = "cargo-audit";
+          description = "Audit Cargo.lock for crates with security vulnerabilities";
+          package = tools.cargo-audit;
+          entry = "${hooks.cargo-audit.package}/bin/cargo-audit audit ${cmdArgs}";
+          types_or = [ "cargo" "cargo-lock" ];
+          pass_filenames = false;
+          formatter = false;
         };
       cargo-check =
         {
