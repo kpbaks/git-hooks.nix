@@ -391,6 +391,7 @@ hooks](modules/pre-commit.nix).
 - [golines](https://github.com/segmentio/golines)
 - gotest: Runs `go test`
 - [govet](https://pkg.go.dev/cmd/vet)
+- [govulncheck](https://github.com/golang/vuln)
 - [revive](https://github.com/mgechev/revive)
 - [staticcheck](https://github.com/dominikh/go-tools)
 

@@ -3720,6 +3720,16 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
           files = "\\.go$";
           formatter = false;
         };
+       govulncheck =
+        {
+          name = "govulncheck";
+          description = "Scans Go code for known vulnerabilities (official Go vulnerability scanner).";
+          package = tools.govulncheck;
+          entry = "${hooks.govulncheck.package}/bin/govulncheck ./...";
+          files = "\\.go$|(^|/)go\\.(mod|sum)$";
+          pass_filenames = false;
+          formatter = false;
+        };
       gptcommit = {
         name = "gptcommit";
         description = "Generate a commit message using GPT3.";

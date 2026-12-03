@@ -118,6 +118,7 @@
 , golangci-lint
 , golines
 , google-java-format
+, govulncheck ? placeholder "govulncheck"
 , revive ? placeholder "revive"
 , uv
 , vale
@@ -173,6 +174,7 @@ in
     golangci-lint
     golines
     google-java-format
+    govulncheck
     gptcommit
     hadolint
     hledger-fmt
