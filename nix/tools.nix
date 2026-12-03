@@ -74,6 +74,7 @@
 , oxfmt ? placeholder "oxfmt"
 , oxlint
 , panache ? placeholder "panache"
+, pip-audit ? placeholder "pip-audit"
 , pkgsBuildBuild
 , poetry
 , pre-commit-hook-ensure-sops ? placeholder "pre-commit-hook-ensure-sops"
@@ -199,6 +200,7 @@ in
     oxfmt
     oxlint
     panache
+    pip-audit
     pre-commit-hook-ensure-sops
     prettier
     poetry

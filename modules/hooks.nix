@@ -4381,6 +4381,15 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
           types = [ "php" ];
           formatter = false;
         };
+      pip-audit = {
+        name = "pip-audit";
+        description = "Audits Python dependencies for known vulnerabilities (OSV/PyPI advisories).";
+        package = tools.pip-audit;
+        entry = "${hooks.pip-audit.package}/bin/pip-audit";
+        files = "(^|/)requirements[^/]*\\.txt$";
+        pass_filenames = false;
+        formatter = false;
+      };
       poetry-check = {
         name = "poetry check";
         description = "Check the Poetry config for errors";

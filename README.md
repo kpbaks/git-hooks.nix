@@ -510,6 +510,7 @@ hooks](modules/pre-commit.nix).
 - [isort](https://github.com/PyCQA/isort)
 - [mypy](https://github.com/python/mypy)
 - [name-tests-test](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/tests_should_end_in_test.py)
+- [pip-audit](https://github.com/pip-audit/pip-audit)
 - [poetry-check](https://python-poetry.org/docs/pre-commit-hooks): Run `poetry check`.
 - [poetry-lock](https://python-poetry.org/docs/pre-commit-hooks): Run `poetry lock`.
 - [pylint](https://github.com/PyCQA/pylint)
