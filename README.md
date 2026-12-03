@@ -608,6 +608,7 @@ hooks](modules/pre-commit.nix).
 - [detect-private-keys](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/detect_private_key.py)
 - [end-of-file-fixer](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/end_of_file_fixer.py)
 - [fix-byte-order-marker](https://github.com/pre-commit/pre-commit-hooks/blob/main/pre_commit_hooks/fix_byte_order_marker.py)
+- [gitlab-ci-verify](https://github.com/timo-reymann/gitlab-ci-verify)
 - [headache](https://github.com/frama-c/headache)
 - [hledger-fmt](https://github.com/mondeja/hledger-fmt)
 - [keep-sorted](https://github.com/google/keep-sorted)

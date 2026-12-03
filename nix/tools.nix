@@ -39,6 +39,7 @@
 , flake-checker ? placeholder "flake-checker"
 , fprettify
 , git-annex
+, gitlab-ci-verify ? placeholder "gitlab-ci-verify"
 , gitleaks
 , gitlint
 , gptcommit ? placeholder "gptcommit"
@@ -166,6 +167,7 @@ in
     flake-checker
     fprettify
     git-annex
+    gitlab-ci-verify
     gitleaks
     gitlint
     go

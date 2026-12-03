@@ -3563,6 +3563,15 @@ lib.escapeShellArgs (lib.concatMap (ext: [ "--ghc-opt" "-X${ext}" ]) hooks.fourm
         package = tools.fprettify;
         entry = "${hooks.fprettify.package}/bin/fprettify";
       };
+      gitlab-ci-verify = {
+        name = "Verify Gitlab CI";
+        description = "Verify your gitlab ci YML configuration";
+        package = tools.gitlab-ci-verify;
+        entry = "${hooks.gitlab-ci-verify.package}/bin/gitlab-ci-verify";
+        files = "^\\.gitlab-ci.*\\.ya?ml$";
+        pass_filenames = false;
+        formatter = false;
+      };
       gitleaks = {
         name = "gitleaks";
         description = "Detect hardcoded secrets using Gitleaks";
